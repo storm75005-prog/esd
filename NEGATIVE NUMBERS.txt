@@ -1,0 +1,30 @@
+        AREA RESET, CODE, READONLY
+        ENTRY
+        EXPORT __main
+
+__main
+
+        LDR R0, =ARRAY      ; Base address of array
+        MOV R1, #8          ; Number of elements
+        MOV R2, #0          ; Negative count
+
+LOOP
+        LDR R3, [R0]        ; Load current number+
+        CMP R3, #0
+        BPL SKIP            ; If positive, skip
+
+        ADD R2, R2, #1      ; Increment negative count
+
+SKIP
+        ADD R0, R0, #4      ; Move to next 32-bit number
+        SUBS R1, R1, #1
+        BNE LOOP
+
+STOP
+        B STOP
+
+        AREA MYDATA, DATA, READWRITE
+
+ARRAY   DCD 10, -5, 20, -15, 30, -1, 8, -100
+
+        END

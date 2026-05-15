@@ -1,0 +1,64 @@
+        AREA RESET, CODE, READONLY
+        ENTRY
+        EXPORT __main
+
+__main
+
+        LDR R0, =DATA
+
+        LDR R1, [R0]        ; First 32-bit number
+        LDR R2, [R0, #4]    ; Second 32-bit number
+
+        MOV R3, #0          ; Ones count
+        MOV R4, #0          ; Zeros count
+
+        MOV R5, #32         ; Bit counter
+
+COUNT1
+        TST R1, #1
+
+        BEQ ZERO1
+
+        ADD R3, R3, #1
+        B NEXT1
+
+ZERO1
+        ADD R4, R4, #1
+
+NEXT1
+        LSR R1, R1, #1
+
+        SUBS R5, R5, #1
+        BNE COUNT1
+
+        MOV R5, #32
+
+COUNT2
+        TST R2, #1
+
+        BEQ ZERO2
+
+        ADD R3, R3, #1
+        B NEXT2
+
+ZERO2
+        ADD R4, R4, #1
+
+NEXT2
+        LSR R2, R2, #1
+
+        SUBS R5, R5, #1
+        BNE COUNT2
+
+STOP
+        B STOP
+
+        AREA MYDATA, DATA, READWRITE
+
+DATA    DCD 0x12345678, 0xF0F0F0F0
+
+        END
+
+what is ts1
+
+what is lsr here
